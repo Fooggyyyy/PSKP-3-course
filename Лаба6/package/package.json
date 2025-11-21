@@ -1,0 +1,14 @@
+{
+  "name": "m06030ph",
+  "version": "1.1.0",
+  "description": "для отправки mail сообщений",
+  "main": "m0603.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "sendmail": "^1.6.1"
+  }
+}

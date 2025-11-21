@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Example</title>
+</head>
+<body>  
+    <form method="POST" action="http://localhost:5000/formparameter">
+        <div>
+            <label>Text:</label>
+            <input type="text" name="text" value="prokhar"/>
+        </div>
+        <div>
+            <label>Number:</label>
+            <input type="number" name="number" value="42"/>
+        </div>
+        <div>
+            <label>Date:</label>
+            <input type="date" name="date" value="2025-10-30"/>
+        </div>
+        <div>
+            <label>Checkbox:</label>
+            <input type="checkbox" name="checkbox" checked/>
+        </div>
+        <div>
+            <label>Radio:</label>
+            <input type="radio" name="radio" value="option1" checked/> 
+            <input type="radio" name="radio" value="option2"/>
+        </div>
+        <div>
+            <label>Textarea:</label>
+            <textarea name="textarea">Prokhar</textarea>
+        </div>
+        <div>
+            <input type="submit" name="submit" value="ok"/>
+            <input type="submit" name="submit" value="OK"/>
+        </div>
+    </form>
+</body>
+</html>

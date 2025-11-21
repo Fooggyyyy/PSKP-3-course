@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>Работа с базой данных</h1>
+
+    <form id="form">
+        <input type="text" id="id" placeholder="ID"><br>
+        <input type="text" id="name" placeholder="Имя"><br>
+        <input type="date" id="bday"><br>
+        <button type="button" onclick="sendPost()">Добавить</button>
+        <button type="button" onclick="sendPut()">Обновить</button>
+        <button type="button" onclick="sendDelete()">Удалить</button>
+        <button type="button" onclick="sendGet()">Получить все</button>
+    </form>
+
+    <pre id="output"></pre>
+
+    <script>
+        const output = document.getElementById("output");
+
+        function getData() 
+        {
+            return {
+                id: document.getElementById("id").value,
+                name: document.getElementById("name").value,
+                bday: document.getElementById("bday").value
+            };
+        }
+
+        async function sendPost() 
+        {
+            const res = await fetch("/api/db", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(getData())
+            });
+            output.textContent = await res.text();
+        }
+
+        async function sendPut() {
+            const res = await fetch("/api/db", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(getData())
+            });
+            output.textContent = await res.text();
+        }
+
+        async function sendDelete() {
+            const res = await fetch("/api/db", {
+                method: "DELETE",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id: getData().id })
+            });
+            output.textContent = await res.text();
+        }
+
+        async function sendGet() {
+            const res = await fetch("/api/db");
+            const data = await res.json();
+            output.textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>
