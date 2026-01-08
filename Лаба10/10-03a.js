@@ -2,9 +2,10 @@ const WebSocket = require('ws');
 
 const ws = new WebSocket('ws://localhost:5000');
 
-ws.on('open', () => {
+ws.on('open', () => 
+{
     console.log("Подключено");
-    ws.send("Hello from client");
+    ws.send("Hello");
 });
 
-ws.on('message', msg => console.log("Received:", msg));
+ws.on('message', msg => console.log(msg.toString()));

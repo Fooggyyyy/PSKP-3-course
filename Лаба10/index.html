@@ -26,7 +26,7 @@
             sendInterval = setInterval(() => {
                 let message = `10-01-client: ${counter}`;
                 ws.send(message);
-                log("Sent = " + message);
+                log("Send = " + message);
                 counter++;}, 3000);
 
             setTimeout(() => {

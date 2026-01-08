@@ -60,6 +60,30 @@ function formatDate()
     return `${yyyy}${mm}${dd}`;
 }
 
+function formatDateTime() 
+{
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const ss = String(d.getSeconds()).padStart(2, '0');
+    return `${yyyy}${mm}${dd}${hh}${ss}`;
+}
+
+function parseYyyymmdd(str) {
+    const yyyy = str.slice(0, 4);
+    const mm   = str.slice(4, 6);
+    const dd   = str.slice(6, 8);
+    return new Date(`${yyyy}-${mm}-${dd}`);
+}
+
+function parseYyyyddmm(str) {
+    const yyyy = str.slice(0, 4);
+    const dd   = str.slice(4, 6);
+    const mm   = str.slice(6, 8);
+    return new Date(`${yyyy}-${mm}-${dd}`);
+}
 
 const server = http.createServer( (request, response ) => 
 {
@@ -147,7 +171,7 @@ const server = http.createServer( (request, response ) =>
     }
     else if (request.method === "POST" && request.url === "/backup") 
     {
-        let timestamp = formatDate();
+        let timestamp = formatDateTime();
         let filename = `${timestamp}_StudentList.json`;
         let pathBackup = path.join(BACKUP_DIR, filename);
 
@@ -161,26 +185,33 @@ const server = http.createServer( (request, response ) =>
     else if (request.method === "DELETE" && /^\/backup\/\d{8}$/.test(request.url)) 
     {
         let yyyyddmm = (request.url).split("/")[2]; 
+        let cutoffDate = parseYyyyddmm(yyyyddmm);
 
         let files = fs.readdirSync(BACKUP_DIR);
         let deleted = [];
 
-        for (let file of files) 
+        for (let file of files)
         {
-            let dateStr = file.split("_")[0].slice(0, 8);
-            if (dateStr < yyyyddmm) 
+            if (file.endsWith("_StudentList.json")) 
             {
-                fs.unlinkSync(path.join(BACKUP_DIR, file));
-                deleted.push(file);
-            }
-        }
+                let fileDateStr = file.split("_")[0].slice(0, 8);
+                let fileDate = parseYyyymmdd(fileDateStr);
 
-        return send(response, 200, { deleted });
+                if (fileDate < cutoffDate) 
+                {
+                    fs.unlinkSync(path.join(BACKUP_DIR, file));
+                    deleted.push(file);
+                }
+            }
+    }
+
+    return send(response, 200, { deleted });
     }
     else if (request.method === "GET" && request.url === "/backup") 
     {
         let files = fs.readdirSync(BACKUP_DIR);
-        return send(response, 200, files);
+        let backupFiles = files.filter(file => file.endsWith("_StudentList.json"));
+        return send(response, 200, backupFiles);
     }
     else
     {

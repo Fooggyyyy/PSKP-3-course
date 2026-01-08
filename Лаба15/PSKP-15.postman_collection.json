@@ -1,0 +1,198 @@
+{
+	"info": {
+		"_postman_id": "09087d76-6881-4871-8c11-d69af81b573c",
+		"name": "15",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43147616",
+		"_collection_link": "https://bybodyinc.postman.co/workspace/For_test1~64646ca7-656e-4b4e-aca4-4d5d8830a176/collection/43147616-09087d76-6881-4871-8c11-d69af81b573c?action=share&source=collection_link&creator=43147616"
+	},
+	"item": [
+		{
+			"name": "all faculties",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4000/api/faculties",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"faculties"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "all pulpits",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4000/api/pulpits",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"pulpits"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add pulpit",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \"pulpit\": \"VS3PULPITest1177\",\r\n        \"pulpit_name\": \"VS3PULPIT11\",\r\n        \"faculty\": \"VS\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:4000/api/pulpits",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"pulpits"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add faculty",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"faculty\" : \"VS2\", \"faculty_name\" : \"sh2\" }"
+				},
+				"url": {
+					"raw": "localhost:4000/api/faculties",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"faculties"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete pulpit",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "localhost:4000/api/faculties/VS2",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"faculties",
+						"VS2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete faculty",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "localhost:3000/api/faculties/",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"faculties",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update faculty",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \"_id\": \"63a06c5a07c2a650040dc8a0\",\"faculty\" : \"VS\", \"faculty_name\" : \"shtest\" }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:4000/api/faculties",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"faculties"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update pulpit",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"_id\": \"693fded5b4382daef442abbe\",\r\n    \"pulpit\": \"NEW_pulpit\",\r\n    \"pulpit_name\": \"NEW_pulpit\",\r\n    \"faculty\": \"FIT\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:3000/api/pulpits",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"pulpits"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

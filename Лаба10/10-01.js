@@ -3,7 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const WebSocket = require('ws');
 
-const httpServer = http.createServer((request, response) => {
+const httpServer = http.createServer((request, response) => 
+{
     if (request.method === 'GET' && request.url === '/start') 
     {
         const file = fs.readFileSync(path.join(__dirname, 'index.html'));
@@ -18,7 +19,6 @@ const httpServer = http.createServer((request, response) => {
 });
 
 httpServer.listen(3000, () => console.log("Http сервер работает"));
-
 
 let lastClientNumber = 0;
 let serverMsgCounter = 1;

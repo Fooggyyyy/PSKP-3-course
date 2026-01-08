@@ -1,0 +1,15 @@
+{
+  "name": "lab11",
+  "version": "1.0.0",
+  "description": "Лабораторная работа 11 - WebSocket приложения",
+  "main": "11-01.js",
+  "scripts": {
+    "test": "echo \"Запустите соответствующий сервер и клиент для каждого задания\""
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "mammoth": "^1.6.0"
+  }
+}

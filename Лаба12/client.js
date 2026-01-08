@@ -55,7 +55,7 @@ function send(method, path, data) {
 //send("DELETE", "/3", null);
 
 //Добавление бекапа
-//send("POST", "/backup", null);
+send("POST", "/backup", null);
 
 //Удалить бекап
 //send("DELETE", "/backup/20251224", null);

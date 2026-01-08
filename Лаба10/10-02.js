@@ -9,12 +9,14 @@ ws.on('open', () =>
 {
     console.log("WS подключение создано");
 
-    sendInterval = setInterval(() => {
-        ws.send(`10-02-клиент: ${counter}`);
-        console.log("Sent → 10-02-клиент:", counter);
+    sendInterval = setInterval(() => 
+    {
+        ws.send(`10-02-client: ${counter}`);
+        console.log("Send => 10-02-client:", counter);
         counter++; }, 3000);
 
-    setTimeout(() => {
+    setTimeout(() => 
+    {
         clearInterval(sendInterval);
         ws.close();
         console.log("WS подлкючение разорвано");
